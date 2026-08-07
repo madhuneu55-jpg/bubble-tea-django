@@ -1,0 +1,1033 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home | Pearl & Leaf
+{% endblock title %}
+
+{% block body %}
+
+<style>
+
+body{
+    overflow-x:hidden;
+    font-family:'Poppins',sans-serif;
+    background:#fff;
+}
+
+/* ================= HERO ================= */
+
+.carousel-item img{
+    width:100%;
+    height:720px;
+    object-fit:cover;
+}
+
+@media(max-width:768px){
+
+.carousel-item img{
+height:420px;
+}
+
+.hero-title{
+font-size:40px!important;
+}
+
+}
+
+/* Overlay */
+
+.carousel-item::before{
+
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.35);
+
+}
+
+/* Caption */
+
+.carousel-caption{
+
+bottom:18%;
+z-index:2;
+
+}
+
+.hero-title{
+
+font-size:70px;
+font-weight:800;
+
+}
+
+.hero-sub{
+
+font-size:24px;
+
+}
+
+.btn-custom{
+
+padding:14px 40px;
+border-radius:50px;
+font-weight:600;
+
+}
+
+/* ================= ABOUT ================= */
+
+.about-section{
+
+background:linear-gradient(135deg,#FFF7EE,#FCE8D5,#F8DFC8);
+padding:90px 0;
+
+}
+
+.about-image{
+
+border-radius:35px;
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+transition:.4s;
+
+}
+
+.about-image:hover{
+
+transform:scale(1.03);
+
+}
+
+.stat-card{
+
+background:white;
+border-radius:20px;
+padding:25px;
+box-shadow:0 15px 30px rgba(0,0,0,.08);
+transition:.3s;
+
+}
+
+.stat-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.section-title{
+
+font-size:48px;
+font-weight:700;
+
+}
+
+.section-text{
+
+font-size:18px;
+line-height:1.8;
+color:#666;
+
+}
+
+/* ================= FEATURE CARDS ================= */
+
+.feature-card{
+
+border:none;
+border-radius:25px;
+overflow:hidden;
+transition:.4s;
+box-shadow:0 15px 30px rgba(0,0,0,.08);
+
+}
+
+.feature-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.feature-card img{
+
+height:260px;
+object-fit:cover;
+transition:.4s;
+
+}
+
+.feature-card:hover img{
+
+transform:scale(1.08);
+
+}
+
+</style>
+
+<!-- ================= HERO SLIDER ================= -->
+
+<div id="carouselExampleAutoplaying"
+class="carousel slide carousel-fade"
+data-bs-ride="carousel"
+data-bs-interval="4000">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+
+<img src="https://images.unsplash.com/photo-1637273484213-3b41dfbdcf99?w=1800&auto=format&fit=crop&q=80"
+class="d-block w-100">
+
+<div class="carousel-caption">
+
+<h1 class="hero-title">Freshly Brewed Happiness</h1>
+
+<p class="hero-sub mb-4">
+Premium Bubble Tea Crafted Every Day
+</p>
+
+
+
+</div>
+
+</div>
+
+<div class="carousel-item">
+
+<img src="https://plus.unsplash.com/premium_photo-1675667756988-e73d68e5abf1?w=1800&auto=format&fit=crop&q=80"
+class="d-block w-100">
+
+<div class="carousel-caption">
+
+<h1 class="hero-title">
+Real Fruit. Real Tea.
+</h1>
+
+<p class="hero-sub mb-4">
+Refreshing Drinks Made With Love
+</p>
+
+<a href="{% url 'menu' %}" class="btn btn-success btn-lg btn-custom">
+Order Now
+</a>
+
+</div>
+
+</div>
+
+<div class="carousel-item">
+
+<img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=1800&auto=format&fit=crop&q=80"
+class="d-block w-100">
+
+<div class="carousel-caption">
+
+<h1 class="hero-title">
+Taste The Premium Difference
+</h1>
+
+<p class="hero-sub mb-4">
+Your Favorite Bubble Tea Destination
+</p>
+
+<a href="{% url 'contact' %}" class="btn btn-success btn-lg btn-custom">
+Visit Us
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="carousel-control-prev"
+type="button"
+data-bs-target="#carouselExampleAutoplaying"
+data-bs-slide="prev">
+
+<span class="carousel-control-prev-icon"></span>
+
+</button>
+
+<button class="carousel-control-next"
+type="button"
+data-bs-target="#carouselExampleAutoplaying"
+data-bs-slide="next">
+
+<span class="carousel-control-next-icon"></span>
+
+</button>
+
+</div>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about-section">
+
+<div class="container">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+
+<span class="badge bg-success px-4 py-3 fs-6 rounded-pill mb-3">
+Premium Bubble Tea
+</span>
+
+<h2 class="section-title mb-4">
+Welcome to
+<span class="text-success">
+Pearl & Leaf
+</span>
+</h2>
+
+<p class="section-text">
+
+Every cup at Pearl & Leaf is handcrafted using premium tea leaves,
+fresh milk, natural fruit flavors, and perfectly cooked tapioca pearls.
+Our goal is simple — serve unforgettable drinks that brighten your day.
+
+</p>
+
+<div class="mt-4">
+
+<a href="{% url 'menu' %}"
+class="btn btn-success btn-lg btn-custom">
+
+Explore Menu
+
+</a>
+
+<a href="{% url 'contact' %}"
+class="btn btn-outline-success btn-lg btn-custom ms-2">
+
+Visit Store
+
+</a>
+
+</div>
+
+<div class="row mt-5">
+
+<div class="col-4">
+
+<div class="stat-card text-center">
+
+<h2 class="text-success fw-bold">
+25+
+</h2>
+
+<p class="mb-0">
+Drinks
+</p>
+
+</div>
+
+</div>
+
+<div class="col-4">
+
+<div class="stat-card text-center">
+
+<h2 class="text-success fw-bold">
+100%
+</h2>
+
+<p class="mb-0">
+Fresh
+</p>
+
+</div>
+
+</div>
+
+<div class="col-4">
+
+<div class="stat-card text-center">
+
+<h2 class="text-success fw-bold">
+★★★★★
+</h2>
+
+<p class="mb-0">
+Loved
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<img src="https://images.unsplash.com/photo-1637273484213-3b41dfbdcf99?w=900&auto=format&fit=crop&q=80"
+class="img-fluid about-image">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FEATURE SECTION ================= -->
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h2 class="fw-bold display-5">
+Why Choose Pearl & Leaf?
+</h2>
+
+<p class="text-muted fs-5">
+Fresh ingredients. Premium quality. Memorable experience.
+</p>
+
+</div>
+
+<div class="row g-4">
+    <!-- Feature 1 -->
+
+<div class="col-lg-4 col-md-6">
+
+    <div class="card feature-card h-100">
+
+        <img src="https://images.unsplash.com/photo-1637273484213-3b41dfbdcf99?w=800&auto=format&fit=crop&q=80"
+             class="card-img-top"
+             alt="Milk Tea">
+
+        <div class="card-body text-center p-4">
+
+            <h4 class="fw-bold mb-3">
+                Signature Milk Tea
+            </h4>
+
+            <p class="text-muted">
+
+                Rich, creamy milk tea blended with premium ingredients
+                and chewy tapioca pearls for the perfect experience.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Feature 2 -->
+
+<div class="col-lg-4 col-md-6">
+
+    <div class="card feature-card h-100">
+
+        <img src="https://plus.unsplash.com/premium_photo-1675667756988-e73d68e5abf1?w=800&auto=format&fit=crop&q=80"
+             class="card-img-top"
+             alt="Fruit Tea">
+
+        <div class="card-body text-center p-4">
+
+            <h4 class="fw-bold mb-3">
+                Fresh Fruit Tea
+            </h4>
+
+            <p class="text-muted">
+
+                Refreshing drinks made from real fruits and premium
+                tea leaves for a naturally sweet taste.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Feature 3 -->
+
+<div class="col-lg-4 col-md-6">
+
+    <div class="card feature-card h-100">
+
+        <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=800&auto=format&fit=crop&q=80"
+             class="card-img-top"
+             alt="Cafe">
+
+        <div class="card-body text-center p-4">
+
+            <h4 class="fw-bold mb-3">
+                Cozy Café
+            </h4>
+
+            <p class="text-muted">
+
+                Relax in a modern and comfortable atmosphere
+                while enjoying handcrafted bubble tea.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= MOST POPULAR DRINKS ================= -->
+
+<section class="py-5" style="background:#f8f9fa;">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-success rounded-pill px-4 py-2 fs-6">
+
+Our Best Sellers
+
+</span>
+
+<h2 class="display-5 fw-bold mt-3">
+
+Most Popular Drinks
+
+</h2>
+
+<p class="text-muted fs-5">
+
+Customer favorites made fresh every day.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<!-- Drink 1 -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100">
+
+<img src="https://images.unsplash.com/photo-1637273484213-3b41dfbdcf99?w=700&auto=format&fit=crop&q=80"
+class="card-img-top"
+style="height:260px;object-fit:cover;">
+
+<div class="card-body text-center">
+
+<h5 class="fw-bold">
+
+Classic Milk Tea
+
+</h5>
+
+<p class="text-muted">
+
+Creamy & Smooth
+
+</p>
+
+<h4 class="text-success fw-bold">
+
+Rs. 250
+
+</h4>
+
+<a href="{% url 'menu' %}" class="btn btn-success rounded-pill px-4">
+
+Order
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Drink 2 -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100">
+
+<img src="https://plus.unsplash.com/premium_photo-1675667756988-e73d68e5abf1?w=700&auto=format&fit=crop&q=80"
+class="card-img-top"
+style="height:260px;object-fit:cover;">
+
+<div class="card-body text-center">
+
+<h5 class="fw-bold">
+
+Strawberry Fruit Tea
+
+</h5>
+
+<p class="text-muted">
+
+Fresh & Fruity
+
+</p>
+
+<h4 class="text-success fw-bold">
+
+Rs. 280
+
+</h4>
+
+<a href="{% url 'menu' %}" class="btn btn-success rounded-pill px-4">
+
+Order
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Drink 3 -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100">
+
+<img src="https://images.unsplash.com/photo-1558857563-b371033873b8?w=700&auto=format&fit=crop&q=80"
+class="card-img-top"
+style="height:260px;object-fit:cover;">
+
+<div class="card-body text-center">
+
+<h5 class="fw-bold">
+
+Brown Sugar Boba
+
+</h5>
+
+<p class="text-muted">
+
+Sweet & Creamy
+
+</p>
+
+<h4 class="text-success fw-bold">
+
+Rs. 320
+
+</h4>
+
+<a href="{% url 'menu' %}" class="btn btn-success rounded-pill px-4">
+
+Order
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Drink 4 -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100">
+
+<img src="https://images.unsplash.com/photo-1659022425327-2519e34e1493?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTF8fG1hbmdvJTIwYnViYmxlJTIwdGVhfGVufDB8fDB8fHww"
+class="card-img-top"
+style="height:260px;object-fit:cover;">
+
+<div class="card-body text-center">
+
+<h5 class="fw-bold">
+
+Mango Bubble Tea
+
+</h5>
+
+<p class="text-muted">
+
+Tropical Favorite
+
+</p>
+
+<h4 class="text-success fw-bold">
+
+Rs. 300
+
+</h4>
+
+<a href="{% url 'menu' %}" class="btn btn-success rounded-pill px-4">
+
+Order
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ================= TESTIMONIALS ================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-success rounded-pill px-4 py-2 fs-6">
+Testimonials
+</span>
+
+<h2 class="display-5 fw-bold mt-3">
+What Our Customers Say
+</h2>
+
+<p class="text-muted fs-5">
+Thousands of customers enjoy our handcrafted drinks every day.
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow-lg rounded-4 h-100">
+
+<div class="card-body p-4">
+
+<h4 class="text-warning">
+★★★★★
+</h4>
+
+<p class="text-muted">
+
+"The best bubble tea I've ever had. Fresh ingredients,
+perfect sweetness, and a wonderful atmosphere."
+
+</p>
+
+<hr>
+
+<h5 class="fw-bold mb-0">
+Nisarga
+</h5>
+
+<small class="text-muted">
+Regular Customer
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow-lg rounded-4 h-100">
+
+<div class="card-body p-4">
+
+<h4 class="text-warning">
+★★★★★
+</h4>
+
+<p class="text-muted">
+
+"Excellent customer service and premium quality drinks.
+Highly recommended."
+
+</p>
+
+<hr>
+
+<h5 class="fw-bold mb-0">
+Foodie Nepal
+</h5>
+
+<small class="text-muted">
+Food Vlogger
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow-lg rounded-4 h-100">
+
+<div class="card-body p-4">
+
+<h4 class="text-warning">
+★★★★★
+</h4>
+
+<p class="text-muted">
+
+"My favorite place for fruit tea.
+The drinks are always fresh and beautifully presented."
+
+</p>
+
+<hr>
+
+<h5 class="fw-bold mb-0">
+Virat
+</h5>
+
+<small class="text-muted">
+Student
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= VISIT US ================= -->
+
+<section class="py-5" style="background:#f8f9fa;">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h2 class="display-5 fw-bold mb-4">
+
+Visit Pearl & Leaf
+
+</h2>
+
+<p class="lead text-muted">
+
+Step into our café and experience handcrafted bubble tea,
+fresh ingredients, and a warm atmosphere designed for every tea lover.
+
+</p>
+
+<ul class="list-group list-group-flush mt-4">
+
+<li class="list-group-item bg-transparent">
+<strong>Location:</strong> Kathmandu, Nepal
+</li>
+
+<li class="list-group-item bg-transparent">
+<strong>Opening Hours:</strong> 10:00 AM – 9:00 PM
+</li>
+
+<li class="list-group-item bg-transparent">
+<strong>Phone:</strong> +977 9864150877
+</li>
+
+<li class="list-group-item bg-transparent">
+<strong>Email:</strong> info@pearlandleaf.com
+</li>
+
+</ul>
+
+<a href="{% url 'contact' %}"
+class="btn btn-success btn-lg rounded-pill px-5 mt-4">
+
+Contact Us
+
+</a>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&auto=format&fit=crop&q=80"
+class="img-fluid rounded-4 shadow-lg"
+alt="Cafe">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="py-5 text-white"
+style="background:linear-gradient(135deg,#198754,#0f5132);">
+
+<div class="container text-center">
+
+<h2 class="display-4 fw-bold">
+
+Ready to Enjoy Your Favorite Bubble Tea?
+
+</h2>
+
+<p class="lead mt-3 mb-4">
+
+Discover handcrafted drinks made with premium ingredients and fresh flavors.
+
+</p>
+
+<a href="{% url 'menu' %}"
+class="btn btn-light btn-lg rounded-pill px-5 me-3">
+
+View Menu
+
+</a>
+
+<a href="{% url 'contact' %}"
+class="btn btn-outline-light btn-lg rounded-pill px-5">
+
+Visit Us
+
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="bg-dark text-white pt-5 pb-4">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-4 mb-4">
+
+<h3 class="fw-bold">
+
+Pearl & Leaf
+
+</h3>
+
+<p class="text-light">
+
+Serving handcrafted premium bubble tea with fresh ingredients,
+exceptional quality, and unforgettable taste.
+
+</p>
+
+</div>
+
+<div class="col-lg-4 mb-4">
+
+<h5 class="fw-bold">
+
+Quick Links
+
+</h5>
+
+<ul class="list-unstyled">
+
+<li class="mb-2">
+<a href="{% url 'home' %}" class="text-white text-decoration-none">
+Home
+</a>
+</li>
+
+<li class="mb-2">
+<a href="{% url 'menu' %}" class="text-white text-decoration-none">
+Menu
+</a>
+</li>
+
+<li class="mb-2">
+<a href="{% url 'about' %}" class="text-white text-decoration-none">
+About
+</a>
+</li>
+
+<li class="mb-2">
+<a href="{% url 'contact' %}" class="text-white text-decoration-none">
+Contact
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<div class="col-lg-4">
+
+<h5 class="fw-bold">
+
+Contact
+
+</h5>
+
+<p class="mb-2">
+
+Kathmandu, Nepal
+
+</p>
+
+<p class="mb-2">
+
++977 9864150877
+
+</p>
+
+<p>
+
+info@pearlandleaf.com
+
+</p>
+
+</div>
+
+</div>
+
+<hr class="border-secondary">
+
+<div class="text-center">
+
+
+
+</div>
+
+</div>
+
+</footer>
+
+{% endblock body %}

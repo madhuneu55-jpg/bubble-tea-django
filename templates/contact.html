@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Contact Us | Pearl & Leaf
+{% endblock title %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Contact Us</h1>
+        <p class="lead text-muted">
+            We'd love to hear from you.
+        </p>
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-6">
+
+            <h3 class="mb-4">Get In Touch</h3>
+
+            <p><strong>📍 Address:</strong> Kathmandu, Nepal</p>
+
+            <p><strong>📞 Phone:</strong> +977 9864150877</p>
+
+            <p><strong>📧 Email:</strong> info@pearlandleaf.com</p>
+
+            <p><strong>🕒 Opening Hours:</strong></p>
+
+            <ul>
+                <li>Sunday - Friday : 9:00 AM – 9:00 PM</li>
+                <li>Saturday : 10:00 AM – 8:00 PM</li>
+            </ul>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <form>
+
+                <div class="mb-3">
+                    <input type="text"
+                           class="form-control"
+                           placeholder="Your Name">
+                </div>
+
+                <div class="mb-3">
+                    <input type="email"
+                           class="form-control"
+                           placeholder="Email">
+                </div>
+
+                <div class="mb-3">
+                    <textarea class="form-control"
+                              rows="5"
+                              placeholder="Your Message"></textarea>
+                </div>
+
+                <button class="btn btn-success btn-lg">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock body %}

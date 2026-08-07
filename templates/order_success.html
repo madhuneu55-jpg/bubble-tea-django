@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Order Successful
+{% endblock title %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    <div class="card shadow-lg border-0 text-center p-5">
+
+        <h1 class="text-success mb-4">
+              Order Placed Successfully!
+        </h1>
+
+        <p class="lead">
+            Thank you for ordering from <strong>Pearl & Leaf</strong>.
+        </p>
+
+        <p>
+            Your order has been received successfully.
+        </p>
+
+        <a href="{% url 'menu' %}" class="btn btn-success btn-lg mt-3">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock body %}

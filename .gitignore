@@ -1,0 +1,16 @@
+# Django database
+db.sqlite3
+
+# User uploaded files
+media/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env

@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+Cart
+{% endblock title %}
+
+
+
+{% block body %}
+
+
+<div class="container mt-5">
+
+
+    <h1 class="text-center mb-5">
+        🛒 Your Cart
+    </h1>
+
+
+
+    {% if cart_items %}
+
+
+    <div class="table-responsive">
+
+
+        <table class="table table-bordered text-center align-middle">
+
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>
+                        Product
+                    </th>
+
+
+                    <th>
+                        Price
+                    </th>
+
+
+                    <th>
+                        Quantity
+                    </th>
+
+
+                    <th>
+                        Total
+                    </th>
+
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+
+            <tbody>
+
+
+            {% for item in cart_items %}
+
+
+                <tr>
+
+
+                    <td>
+
+                        {{ item.product.name }}
+
+                    </td>
+
+
+
+                    <td>
+
+                        Rs. {{ item.product.price }}
+
+                    </td>
+
+
+
+                    <td>
+
+
+                        <a href="{% url 'decrease_quantity' item.product.id %}"
+                           class="btn btn-danger btn-sm">
+
+                            -
+
+                        </a>
+
+
+
+                        <span class="mx-3">
+
+                            {{ item.quantity }}
+
+                        </span>
+
+
+
+                        <a href="{% url 'increase_quantity' item.product.id %}"
+                           class="btn btn-success btn-sm">
+
+                            +
+
+                        </a>
+
+
+                    </td>
+
+
+
+                    <td>
+
+                        Rs. {{ item.total }}
+
+                    </td>
+
+
+
+                    <td>
+
+
+                        <a href="{% url 'remove_from_cart' item.product.id %}"
+                           class="btn btn-outline-danger">
+
+                            Remove
+
+                        </a>
+
+
+                    </td>
+
+
+                </tr>
+
+
+            {% endfor %}
+
+
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+
+    <div class="text-end mt-4">
+
+
+        <h3>
+            Grand Total:
+            Rs. {{ grand_total }}
+        </h3>
+
+
+
+        <a href="{% url 'checkout' %}"
+           class="btn btn-success btn-lg mt-3">
+
+            Proceed to Checkout
+
+        </a>
+
+
+    </div>
+
+
+
+    {% else %}
+
+
+        <div class="text-center">
+
+            <h3>
+                Your cart is empty 😔
+            </h3>
+
+
+            <a href="{% url 'menu' %}"
+               class="btn btn-dark mt-3">
+
+                Browse Menu
+
+            </a>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+
+</div>
+
+
+
+{% endblock body %}

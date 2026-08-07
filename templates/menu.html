@@ -1,0 +1,913 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Menu | Pearl & Leaf
+{% endblock title %}
+
+{% block body %}
+
+<style>
+
+body{
+    background:#f8f6f2;
+}
+
+/* Hero */
+
+.menu-hero{
+
+background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url("https://images.unsplash.com/photo-1637273484213-3b41dfbdcf99?w=1800&auto=format&fit=crop&q=80");
+
+background-size:cover;
+background-position:center;
+height:420px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+color:white;
+
+}
+
+.menu-hero h1{
+
+font-size:70px;
+font-weight:800;
+
+}
+
+.menu-hero p{
+
+font-size:22px;
+
+}
+
+.section-title{
+
+font-size:45px;
+font-weight:700;
+
+color:#198754;
+
+}
+
+.menu-card{
+
+border:none;
+border-radius:25px;
+overflow:hidden;
+transition:.4s;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+background:white;
+
+}
+
+.menu-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.menu-card img{
+
+height:250px;
+width:100%;
+object-fit:cover;
+transition:.4s;
+
+}
+
+.menu-card:hover img{
+
+transform:scale(1.08);
+
+}
+
+.price{
+
+font-size:28px;
+font-weight:700;
+color:#198754;
+
+}
+
+.rating{
+
+color:#f8b400;
+font-size:20px;
+
+}
+
+.btn-order{
+
+border-radius:40px;
+padding:10px 35px;
+
+}
+
+@media(max-width:768px){
+
+.menu-hero{
+
+height:300px;
+
+}
+
+.menu-hero h1{
+
+font-size:42px;
+
+}
+
+}
+
+</style>
+
+<!-- HERO -->
+
+<section class="menu-hero">
+
+<div>
+
+<h1>
+
+Our Menu
+
+</h1>
+
+<p>
+
+Freshly Brewed • Premium Ingredients • Made With Love
+
+</p>
+
+</div>
+
+</section>
+
+<!-- Bubble Tea -->
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h2 class="section-title">
+
+Bubble Tea
+
+</h2>
+
+<p class="text-muted fs-5">
+
+Our signature handcrafted bubble tea collection.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<!-- Item 1 -->
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/classic-milk-tea.jpg' %}">
+
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+
+Classic Milk Tea
+
+</h3>
+
+<p class="text-muted">
+
+Creamy milk tea with chewy tapioca pearls.
+
+</p>
+
+<div class="rating">
+
+★★★★★
+
+</div>
+
+<div class="price">
+
+Rs.250
+
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+
+Order Now
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Item 2 -->
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/brown-sugar-boba.jpg' %}">
+
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+
+Brown Sugar Boba
+
+</h3>
+
+<p class="text-muted">
+
+Sweet caramel flavor with fresh milk.
+
+</p>
+
+<div class="rating">
+
+★★★★★
+
+</div>
+
+<div class="price">
+
+Rs.320
+
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+
+Order Now
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Item 3 -->
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/strawberry-milk-tea.jpg' %}">
+
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+
+Strawberry Milk Tea
+
+</h3>
+
+<p class="text-muted">
+
+Fresh strawberry blended with premium tea.
+
+</p>
+
+<div class="rating">
+
+★★★★★
+
+</div>
+
+<div class="price">
+
+Rs.290
+
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+
+Order Now
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Fruit Tea -->
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h2 class="section-title">
+
+Fruit Tea
+
+</h2>
+
+<p class="text-muted fs-5">
+
+Refreshing fruit infused premium tea.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+    <!-- Fruit Tea 1 -->
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/mango-fruit-tea.jpg' %}">
+
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+Mango Fruit Tea
+</h3>
+
+<p class="text-muted">
+Refreshing mango tea with juicy fruit flavor.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="price">
+Rs.280
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+Order Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Fruit Tea 2 -->
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/peach-fruit-tea.jpg' %}">
+
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+Peach Fruit Tea
+</h3>
+
+<p class="text-muted">
+Sweet peach blended with premium tea leaves.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="price">
+Rs.270
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+Order Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Fruit Tea 3 -->
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/lemon-fruit-tea.jpg' %}">
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+Lemon Fruit Tea
+</h3>
+
+<p class="text-muted">
+Refreshing lemon tea with natural citrus taste.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="price">
+Rs.260
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+Order Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SMOOTHIES ================= -->
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h2 class="section-title">
+Smoothies
+</h2>
+
+<p class="text-muted fs-5">
+Fresh fruit smoothies made daily.
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<!-- Smoothie 1 -->
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/mango-smoothie.jpg' %}">
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+Mango Smoothie
+</h3>
+
+<p class="text-muted">
+Creamy tropical mango smoothie.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="price">
+Rs.350
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+Order Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Smoothie 2 -->
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/strawberry-smoothie.jpg' %}">
+
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+Strawberry Smoothie
+</h3>
+
+<p class="text-muted">
+Fresh strawberries blended to perfection.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="price">
+Rs.340
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+Order Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Smoothie 3 -->
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/blueberry-smoothie.jpg' %}">
+
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+Blueberry Smoothie
+</h3>
+
+<p class="text-muted">
+Rich blueberry smoothie with creamy texture.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="price">
+Rs.360
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+Order Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SPECIAL OFFER ================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="rounded-5 p-5 text-center text-white"
+style="background:linear-gradient(135deg,#198754,#145c32);">
+
+<h2 class="display-5 fw-bold">
+
+20% OFF Every Tuesday
+
+</h2>
+
+<p class="lead mt-3 mb-4">
+
+Enjoy your favorite bubble tea at a special discounted price.
+
+</p>
+
+<a href="#" class="btn btn-light btn-lg rounded-pill px-5">
+
+Order Now
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+<!-- ================= DESSERTS ================= -->
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h2 class="section-title">
+Desserts
+</h2>
+
+<p class="text-muted fs-5">
+Perfect treats to enjoy with your favorite bubble tea.
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/cheesecake.jpg' %}"
+class="card-img-top"
+alt="Cheesecake">
+
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+Cheesecake
+</h3>
+
+<p class="text-muted">
+Smooth and creamy cheesecake.
+</p>
+
+<div class="price">
+Rs.220
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+Order Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/chocolate-cake.jpg' %}"
+class="card-img-top"
+alt="Chocolate Cake">
+
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+Chocolate Cake
+</h3>
+
+<p class="text-muted">
+Rich chocolate layered cake.
+</p>
+
+<div class="price">
+Rs.250
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+Order Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="menu-card h-100">
+
+<img src="{% static 'images/menu/macarons.jpg' %}"
+class="card-img-top"
+alt="Macarons">
+
+<div class="card-body text-center p-4">
+
+<h3 class="fw-bold">
+French Macarons
+</h3>
+
+<p class="text-muted">
+Colorful premium macarons.
+</p>
+
+<div class="price">
+Rs.180
+</div>
+
+<a href="#" class="btn btn-success btn-order mt-3">
+Order Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= WHY CHOOSE US ================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="display-5 fw-bold">
+
+Why Choose Pearl & Leaf?
+
+</h2>
+
+<p class="lead text-muted">
+
+Every drink is made fresh using premium ingredients.
+
+</p>
+
+</div>
+
+<div class="row text-center">
+
+<div class="col-md-3">
+
+<h1 class="text-success">
+100%
+</h1>
+
+<h5>Fresh Ingredients</h5>
+
+</div>
+
+<div class="col-md-3">
+
+<h1 class="text-success">
+25+
+</h1>
+
+<h5>Menu Items</h5>
+
+</div>
+
+<div class="col-md-3">
+
+<h1 class="text-success">
+5000+
+</h1>
+
+<h5>Happy Customers</h5>
+
+</div>
+
+<div class="col-md-3">
+
+<h1 class="text-success">
+★★★★★
+</h1>
+
+<h5>Top Rated</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= CTA ================= -->
+
+<section class="py-5 text-center text-white"
+style="background:linear-gradient(135deg,#198754,#14532d);">
+
+<div class="container">
+
+<h2 class="display-4 fw-bold">
+
+Taste Happiness Today
+
+</h2>
+
+<p class="lead my-4">
+
+Visit Pearl & Leaf and enjoy handcrafted drinks prepared just for you.
+
+</p>
+
+<a href="{% url 'contact' %}"
+class="btn btn-light btn-lg rounded-pill px-5">
+
+Visit us
+
+</a>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="bg-dark text-white py-5">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-4">
+
+<h3 class="fw-bold">
+
+Pearl & Leaf
+
+</h3>
+
+<p>
+
+Serving handcrafted premium bubble tea with love,
+quality ingredients, and unforgettable flavors.
+
+</p>
+
+</div>
+
+<div class="col-lg-4">
+
+<h5>
+
+Quick Links
+
+</h5>
+
+<ul class="list-unstyled">
+
+<li><a href="{% url 'home' %}" class="text-white text-decoration-none">Home</a></li>
+
+<li><a href="{% url 'menu' %}" class="text-white text-decoration-none">Menu</a></li>
+
+<li><a href="{% url 'about' %}" class="text-white text-decoration-none">About</a></li>
+
+<li><a href="{% url 'contact' %}" class="text-white text-decoration-none">Contact</a></li>
+
+</ul>
+
+</div>
+
+<div class="col-lg-4">
+
+<h5>
+
+Contact
+
+</h5>
+
+<p>Kathmandu, Nepal</p>
+
+<p>+977 98XXXXXXXX</p>
+
+<p>info@pearlandleaf.com</p>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="text-center">
+
+
+
+</div>
+
+</div>
+
+</footer>
+
+{% endblock body %}

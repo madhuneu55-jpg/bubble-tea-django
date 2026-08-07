@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Checkout
+{% endblock title %}
+
+{% block body %}
+
+<h2 class="text-center fw-bold mb-5">
+    Secure Checkout
+</h2>
+
+<div class="row g-4">
+
+    <!-- Customer Details -->
+    <div class="col-lg-7">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-header bg-success text-white rounded-top-4 py-3">
+
+                <h4 class="mb-0">
+                    Customer Information
+                </h4>
+
+            </div>
+
+
+            <div class="card-body p-4">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="customer_name"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="text"
+                            name="phone"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-bold">
+                            Delivery Address
+                        </label>
+
+                        <textarea
+                            name="address"
+                            rows="4"
+                            class="form-control"
+                            required></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-success btn-lg w-100">
+
+                        Place Order
+
+                    </button>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Order Summary -->
+
+    <div class="col-lg-5">
+
+
+        <div class="card shadow border-0 rounded-4">
+
+
+            <div class="card-header bg-dark text-white rounded-top-4 py-3">
+
+                <h4 class="mb-0">
+                    Order Summary
+                </h4>
+
+            </div>
+
+
+
+            <div class="card-body">
+
+
+                {% for item in cart_items %}
+
+
+                <div class="d-flex justify-content-between mb-3">
+
+
+                    <div>
+
+                        <strong>
+                            {{ item.product.name }}
+                        </strong>
+
+                        <br>
+
+                        Qty : {{ item.quantity }}
+
+                    </div>
+
+
+                    <div>
+
+                        Rs. {{ item.total }}
+
+                    </div>
+
+
+                </div>
+
+
+                <hr>
+
+
+                {% endfor %}
+
+
+
+
+                <div class="d-flex justify-content-between">
+
+                    <strong>
+                        Subtotal
+                    </strong>
+
+
+                    <strong>
+                        Rs. {{ grand_total }}
+                    </strong>
+
+
+                </div>
+
+
+
+                <div class="d-flex justify-content-between mt-2">
+
+                    Delivery
+
+                    <span class="text-success">
+                        FREE
+                    </span>
+
+                </div>
+
+
+
+                <hr>
+
+
+
+                <div class="d-flex justify-content-between fs-4 fw-bold">
+
+                    Total
+
+
+                    <span class="text-success">
+
+                        Rs. {{ grand_total }}
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock body %}
